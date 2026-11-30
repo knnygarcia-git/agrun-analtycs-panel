@@ -16,6 +16,7 @@ export const pt = {
   "common.none": "Selecione…",
   "common.dash": "—",
   "common.delete": "Apagar",
+  "common.deleting": "Apagando…",
 
   // navegação / sidebar
   "nav.subtitle": "Painel de revisão de treinos",
@@ -73,6 +74,11 @@ export const pt = {
   "aluno.colExecution": "Execução",
   "aluno.importFitShort": "importar .FIT",
   "aluno.reviewed": "avaliado",
+  "aluno.deleteCycle": "Apagar ciclo",
+  "aluno.deleteCycleConfirm":
+    'Apagar o ciclo "{objetivo} #{seq}" ({inicio} a {fim})? Isso remove as 5 zonas e os {planejados} treinos planejados. Não dá pra desfazer.',
+  "aluno.deleteCycleConfirmExec":
+    "{executados} treinos já importados continuam guardados, mas deixam de aparecer no painel porque perdem o vínculo com o plano.",
   "aluno.adherenceTitle": "Treinos executados / planejados neste ciclo",
   "aluno.volumeTitle": "Volume semanal - Real x Planejado",
   "aluno.weekLabel": "Sem. {n}",

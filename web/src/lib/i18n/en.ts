@@ -15,6 +15,7 @@ export const en: Record<keyof typeof pt, string> = {
   "common.none": "Select…",
   "common.dash": "—",
   "common.delete": "Delete",
+  "common.deleting": "Deleting…",
 
   // nav / sidebar
   "nav.subtitle": "Workout feedback review",
@@ -72,6 +73,11 @@ export const en: Record<keyof typeof pt, string> = {
   "aluno.colExecution": "Execution",
   "aluno.importFitShort": "import .FIT",
   "aluno.reviewed": "reviewed",
+  "aluno.deleteCycle": "Delete cycle",
+  "aluno.deleteCycleConfirm":
+    'Delete the cycle "{objetivo} #{seq}" ({inicio} to {fim})? This removes the 5 zones and the {planejados} planned workouts. This cannot be undone.',
+  "aluno.deleteCycleConfirmExec":
+    "{executados} already-imported workouts stay saved, but stop showing in the panel because they lose their link to the plan.",
   "aluno.adherenceTitle": "Workouts done / planned in this cycle",
   "aluno.volumeTitle": "Weekly volume - Actual x Planned",
   "aluno.weekLabel": "Wk {n}",

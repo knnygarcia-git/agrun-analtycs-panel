@@ -86,6 +86,8 @@ export function AlunoDetalhePage() {
   const [treinos, setTreinos] = useState<TreinoPlanejado[]>([]);
   const [execucoes, setExecucoes] = useState<ExecComFb[]>([]);
   const [carregando, setCarregando] = useState(true);
+  const [apagandoCiclo, setApagandoCiclo] = useState(false);
+  const [erroCiclo, setErroCiclo] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -150,6 +152,38 @@ export function AlunoDetalhePage() {
     : 0;
   const volumePorSemana = calcularVolumePorSemana(treinos, execPorTreino);
 
+  /** Apaga o ciclo selecionado direto da página do aluno (zonas e treinos
+   *  planejados vão junto; as execuções já importadas ficam no banco, só
+   *  perdem o vínculo com o plano — mesmo comportamento do "Apagar este
+   *  ciclo" da tela de edição). Depois, seleciona o ciclo mais recente que
+   *  sobrou. */
+  async function apagarCiclo() {
+    if (!ciclo) return;
+    const msg =
+      t("aluno.deleteCycleConfirm", {
+        objetivo: ciclo.objetivo,
+        seq: ciclo.sequencia,
+        inicio: ciclo.data_inicio,
+        fim: ciclo.data_fim,
+        planejados: treinos.length,
+      }) +
+      (executados > 0
+        ? "\n\n" + t("aluno.deleteCycleConfirmExec", { executados })
+        : "");
+    if (!window.confirm(msg)) return;
+    setApagandoCiclo(true);
+    setErroCiclo(null);
+    const { error } = await supabase.from("ciclo").delete().eq("id", ciclo.id);
+    setApagandoCiclo(false);
+    if (error) {
+      setErroCiclo(error.message);
+      return;
+    }
+    const restantes = ciclos.filter((c) => c.id !== ciclo.id);
+    setCiclos(restantes);
+    setCicloId(restantes[0]?.id ?? null);
+  }
+
   return (
     <>
       <div className="page-header">
@@ -204,7 +238,18 @@ export function AlunoDetalhePage() {
                 {t("aluno.editCycleZones")}
               </Link>
             )}
+            {cicloId && (
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={apagarCiclo}
+                disabled={apagandoCiclo}
+              >
+                {apagandoCiclo ? t("common.deleting") : t("aluno.deleteCycle")}
+              </button>
+            )}
           </div>
+          {erroCiclo && <div className="form-msg-erro">{erroCiclo}</div>}
 
           {ciclo && (
             <div className="conf-summary" style={{ marginTop: 14 }}>
